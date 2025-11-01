@@ -30,6 +30,7 @@ import { type ClientApi, getClientApi } from "../client/api";
 import { useAccessStore } from "../store";
 import clsx from "clsx";
 import { initializeMcpSystem, isMcpEnabled } from "../mcp/actions";
+import { WelcomeMessage, useWelcomeMessage } from "./welcome-message";
 
 export function Loading(props: { noLogo?: boolean }) {
   return (
@@ -238,6 +239,7 @@ export function Home() {
   useSwitchTheme();
   useLoadData();
   useHtmlLang();
+  const { showWelcome, hideWelcome } = useWelcomeMessage();
 
   useEffect(() => {
     console.log("[Config] got config from build time", getClientConfig());
@@ -267,6 +269,7 @@ export function Home() {
       <Router>
         <Screen />
       </Router>
+      {showWelcome && <WelcomeMessage onClose={hideWelcome} />}
     </ErrorBoundary>
   );
 }
